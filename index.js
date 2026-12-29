@@ -210,12 +210,18 @@ function removeDirIfEmpty(p) {
   }
 }
 
+function directoryPath (dirpath) {
+  return Array.isArray(dirpath) ? Path.join(...dirpath) : dirpath;
+}
+
 function ensureDirSync (dirpath) {
+  dirpath = directoryPath(dirpath);
   Fs.mkdirSync(dirpath, {recursive: true});
   return dirpath;
 }
 
 async function ensureDir (dirpath) {
+  dirpath = directoryPath(dirpath);
   await FsPromises.mkdir(dirpath, {recursive: true});
   return dirpath;
 }
